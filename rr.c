@@ -73,10 +73,10 @@ static void print_usage(const char *prog_name) {
     printf("  n / N                       Next / Previous search match\n");
     printf("  b / B                       Bookmark current page / View bookmarks\n");
     printf("  g                           Jump to page number\n");
-    printf("  w                           Cycle reading column width\n");
-    printf("  F / J                       Toggle full justification\n");
-    printf("  p                           Toggle paragraph indent / spacing\n");
-    printf("  c                           Cycle color theme\n");
+    // printf("  w                           Cycle reading column width\n");
+    // printf("  F / J                       Toggle full justification\n");
+    // printf("  p                           Toggle paragraph indent / spacing\n");
+    // printf("  c                           Cycle color theme\n");
     printf("  ?                           Help overlay\n");
     printf("  q / Q / Esc                 Quit reader\n");
 }
@@ -301,8 +301,8 @@ int main(int argc, char **argv) {
                 break;
 
             /* Jump to next chapter */
-            case ']': {
             case KEY_NPAGE:
+            case ']': {
                 const LayoutPage *cur_lp = layout_get_page(ui.layout, ui.current_page);
                 if (cur_lp && cur_lp->chapter_index + 1 < ui.layout->chapter_count) {
                     ui.current_page = layout_get_chapter_first_page(ui.layout, cur_lp->chapter_index + 1);
@@ -312,8 +312,8 @@ int main(int argc, char **argv) {
             }
 
             /* Jump to previous chapter */
-            case '[': {
             case KEY_PPAGE:
+            case '[': {
                 const LayoutPage *cur_lp = layout_get_page(ui.layout, ui.current_page);
                 if (cur_lp) {
                     size_t first_p = layout_get_chapter_first_page(ui.layout, cur_lp->chapter_index);
@@ -405,55 +405,55 @@ int main(int argc, char **argv) {
             }
 
             /* Cycle text column width (margins) */
-            case 'w':
-            case 'W': {
-                int widths[] = {0, 50, 60, 66, 76, 86};
-                int num_w = sizeof(widths) / sizeof(widths[0]);
-                int cur_idx = 0;
-                for (int i = 0; i < num_w; i++) {
-                    if (widths[i] == ui.state->column_width) {
-                        cur_idx = i;
-                        break;
-                    }
-                }
-                cur_idx = (cur_idx + 1) % num_w;
-                ui.state->column_width = widths[cur_idx];
-                rebuild_ui_layout(&ui, ui.current_page);
-                if (ui.state->column_width == 0) {
-                    ui_set_status(&ui, "Column width: Auto (%d cols)", ui.layout->column_width);
-                } else {
-                    ui_set_status(&ui, "Column width: %d cols", ui.layout->column_width);
-                }
-                break;
-            }
+            // case 'w':
+            // case 'W': {
+            //     int widths[] = {0, 50, 60, 66, 76, 86};
+            //     int num_w = sizeof(widths) / sizeof(widths[0]);
+            //     int cur_idx = 0;
+            //     for (int i = 0; i < num_w; i++) {
+            //         if (widths[i] == ui.state->column_width) {
+            //             cur_idx = i;
+            //             break;
+            //         }
+            //     }
+            //     cur_idx = (cur_idx + 1) % num_w;
+            //     ui.state->column_width = widths[cur_idx];
+            //     rebuild_ui_layout(&ui, ui.current_page);
+            //     if (ui.state->column_width == 0) {
+            //         ui_set_status(&ui, "Column width: Auto (%d cols)", ui.layout->column_width);
+            //     } else {
+            //         ui_set_status(&ui, "Column width: %d cols", ui.layout->column_width);
+            //     }
+            //     break;
+            // }
 
             /* Toggle full justification vs left-aligned ragged right */
-            case 'F':
-            case 'J': {
-                ui.state->full_justify = !ui.state->full_justify;
-                rebuild_ui_layout(&ui, ui.current_page);
-                ui_set_status(&ui, "Justification: %s", ui.state->full_justify ? "Full (Book)" : "Left-aligned");
-                break;
-            }
+            // case 'F':
+            // case 'J': {
+            //     ui.state->full_justify = !ui.state->full_justify;
+            //     rebuild_ui_layout(&ui, ui.current_page);
+            //     ui_set_status(&ui, "Justification: %s", ui.state->full_justify ? "Full (Book)" : "Left-aligned");
+            //     break;
+            // }
 
             /* Toggle paragraph styling (classic indent vs spaced blank lines) */
-            case 'p':
-            case 'P': {
-                ui.state->paragraph_style = (ui.state->paragraph_style == 0) ? 1 : 0;
-                rebuild_ui_layout(&ui, ui.current_page);
-                ui_set_status(&ui, "Paragraph style: %s",
-                              (ui.state->paragraph_style == 0) ? "Classic indent" : "Spaced lines");
-                break;
-            }
+            // case 'p':
+            // case 'P': {
+            //     ui.state->paragraph_style = (ui.state->paragraph_style == 0) ? 1 : 0;
+            //     rebuild_ui_layout(&ui, ui.current_page);
+            //     ui_set_status(&ui, "Paragraph style: %s",
+            //                   (ui.state->paragraph_style == 0) ? "Classic indent" : "Spaced lines");
+            //     break;
+            // }
 
             /* Cycle color theme */
-            case 'c':
-            case 'C': {
-                ui.state->theme = (ui.state->theme + 1) % THEME_COUNT;
-                ui_set_theme(ui.state->theme);
-                ui_set_status(&ui, "Theme: %s", ui_get_theme_name(ui.state->theme));
-                break;
-            }
+            // case 'c':
+            // case 'C': {
+            //     ui.state->theme = (ui.state->theme + 1) % THEME_COUNT;
+            //     ui_set_theme(ui.state->theme);
+            //     ui_set_status(&ui, "Theme: %s", ui_get_theme_name(ui.state->theme));
+            //     break;
+            // }
 
             /* Open keyboard help cheatsheet */
             case '?':
