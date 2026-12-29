@@ -103,7 +103,7 @@ BookState *state_load(const char *book_id) {
     st->last_global_page = 1;
     st->theme = 0;
     st->column_width = 0; /* Auto responsive width */
-    st->full_justify = true;
+    st->full_justify = false;
     st->paragraph_style = 0; /* Classic book indent */
 
     char *path = get_state_file_path();
