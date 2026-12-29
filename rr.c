@@ -66,8 +66,9 @@ static void print_usage(const char *prog_name) {
     printf("Controls:\n");
     printf("  → / Space / Enter / l       Next page\n");
     printf("  ← / Backspace / h / k       Previous page\n");
-    printf("  [ / ]                       Previous / Next chapter\n");
-    printf("  t / Tab                     Table of Contents\n");
+    printf("  [ / Page UP                 Previous chapter\n");
+    printf("  ] / Page Down               Next chapter\n");
+    printf("  t / T / Tab                 Table of Contents\n");
     printf("  /                           Search text across book\n");
     printf("  n / N                       Next / Previous search match\n");
     printf("  b / B                       Bookmark current page / View bookmarks\n");
@@ -77,7 +78,7 @@ static void print_usage(const char *prog_name) {
     printf("  p                           Toggle paragraph indent / spacing\n");
     printf("  c                           Cycle color theme\n");
     printf("  ?                           Help overlay\n");
-    printf("  q / Esc                     Quit reader\n");
+    printf("  q / Q / Esc                 Quit reader\n");
 }
 
 /* ==========================================================================
@@ -277,7 +278,6 @@ int main(int argc, char **argv) {
             case KEY_ENTER:
             case 'l':
             case 'j':
-            case KEY_NPAGE:
                 if (ui.current_page < ui.layout->total_pages) {
                     ui.current_page++;
                 } else {
@@ -293,7 +293,6 @@ int main(int argc, char **argv) {
             case '8':
             case 'h':
             case 'k':
-            case KEY_PPAGE:
                 if (ui.current_page > 1) {
                     ui.current_page--;
                 } else {
@@ -303,6 +302,7 @@ int main(int argc, char **argv) {
 
             /* Jump to next chapter */
             case ']': {
+            case KEY_NPAGE:
                 const LayoutPage *cur_lp = layout_get_page(ui.layout, ui.current_page);
                 if (cur_lp && cur_lp->chapter_index + 1 < ui.layout->chapter_count) {
                     ui.current_page = layout_get_chapter_first_page(ui.layout, cur_lp->chapter_index + 1);
@@ -313,6 +313,7 @@ int main(int argc, char **argv) {
 
             /* Jump to previous chapter */
             case '[': {
+            case KEY_PPAGE:
                 const LayoutPage *cur_lp = layout_get_page(ui.layout, ui.current_page);
                 if (cur_lp) {
                     size_t first_p = layout_get_chapter_first_page(ui.layout, cur_lp->chapter_index);
@@ -339,6 +340,7 @@ int main(int argc, char **argv) {
 
             /* Open Table of Contents modal */
             case 't':
+            case 'T':
             case '\t': {
                 size_t target = ui_show_toc_modal(&ui);
                 if (target > 0) {
