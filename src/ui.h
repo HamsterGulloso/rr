@@ -37,7 +37,7 @@
 #include <stdbool.h>
 
 /* Number of aesthetic color themes supported by rr. */
-#define THEME_COUNT 5
+#define THEME_COUNT 1
 
 /* ==========================================================================
  * Terminal user interface and interactive modals

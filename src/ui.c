@@ -59,11 +59,7 @@
 #define PAIR_SELECTED 8
 
 static const char *THEME_NAMES[THEME_COUNT] = {
-    "Minimal / Default",
-    "Warm Sepia (E-Reader)",
-    "Pure Black (OLED)",
-    "Forest Green (Vintage)",
-    "Nordic Slate"
+    "Personal",
 };
 
 /* ==========================================================================
@@ -117,96 +113,20 @@ void ui_set_theme(int theme_index) {
     theme_index = (theme_index % THEME_COUNT + THEME_COUNT) % THEME_COUNT;
 
     if (theme_index == 0) {
-        /* Theme 0: Minimalist / Terminal Default */
-        init_pair(PAIR_NORMAL, -1, -1);
-        init_pair(PAIR_HEADER, COLOR_CYAN, -1);
-        init_pair(PAIR_FOOTER, COLOR_WHITE, -1);
-        init_pair(PAIR_HEADING, COLOR_YELLOW, -1);
-        init_pair(PAIR_BORDER, COLOR_BLUE, -1);
-        init_pair(PAIR_SEARCH, COLOR_BLACK, COLOR_YELLOW);
-        init_pair(PAIR_ACCENT, COLOR_MAGENTA, -1);
+        /* Custom cyan*/
+        short custom_cyan = 8;
+        init_color(custom_cyan, 373, 741, 882);
+
+        /* Theme 0: Personal */
+        init_pair(PAIR_NORMAL,   -1,          -1);
+        init_pair(PAIR_HEADER,   custom_cyan, -1);
+        init_pair(PAIR_FOOTER,   custom_cyan, -1);
+        init_pair(PAIR_HEADING,  custom_cyan, -1);
+        init_pair(PAIR_BORDER,   COLOR_BLUE,  -1);
+        init_pair(PAIR_SEARCH,   COLOR_BLACK, COLOR_YELLOW);
+        init_pair(PAIR_ACCENT,   COLOR_RED,   -1);
         init_pair(PAIR_SELECTED, COLOR_BLACK, COLOR_CYAN);
         bkgd(COLOR_PAIR(PAIR_NORMAL));
-    } else if (theme_index == 1) {
-        /* Theme 1: Warm Sepia / E-Reader (Amber / Cream on Soft Dark) */
-        if (COLORS >= 256) {
-            init_pair(PAIR_NORMAL, 230, 234);
-            init_pair(PAIR_HEADER, 222, 234);
-            init_pair(PAIR_FOOTER, 246, 234);
-            init_pair(PAIR_HEADING, 214, 234);
-            init_pair(PAIR_BORDER, 240, 234);
-            init_pair(PAIR_SEARCH, 0, 221);
-            init_pair(PAIR_ACCENT, 215, 234);
-            init_pair(PAIR_SELECTED, 234, 222);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        } else {
-            init_pair(PAIR_NORMAL, COLOR_YELLOW, COLOR_BLACK);
-            init_pair(PAIR_HEADER, COLOR_WHITE, COLOR_BLACK);
-            init_pair(PAIR_FOOTER, COLOR_YELLOW, COLOR_BLACK);
-            init_pair(PAIR_HEADING, COLOR_YELLOW, COLOR_BLACK);
-            init_pair(PAIR_BORDER, COLOR_WHITE, COLOR_BLACK);
-            init_pair(PAIR_SEARCH, COLOR_BLACK, COLOR_YELLOW);
-            init_pair(PAIR_ACCENT, COLOR_YELLOW, COLOR_BLACK);
-            init_pair(PAIR_SELECTED, COLOR_BLACK, COLOR_YELLOW);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        }
-    } else if (theme_index == 2) {
-        /* Theme 2: Pure Black OLED */
-        init_pair(PAIR_NORMAL, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_HEADER, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_FOOTER, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_HEADING, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_BORDER, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_SEARCH, COLOR_BLACK, COLOR_WHITE);
-        init_pair(PAIR_ACCENT, COLOR_WHITE, COLOR_BLACK);
-        init_pair(PAIR_SELECTED, COLOR_BLACK, COLOR_WHITE);
-        bkgd(COLOR_PAIR(PAIR_NORMAL));
-    } else if (theme_index == 3) {
-        /* Theme 3: Retro Forest Green */
-        if (COLORS >= 256) {
-            init_pair(PAIR_NORMAL, 151, 233);
-            init_pair(PAIR_HEADER, 120, 233);
-            init_pair(PAIR_FOOTER, 108, 233);
-            init_pair(PAIR_HEADING, 157, 233);
-            init_pair(PAIR_BORDER, 65, 233);
-            init_pair(PAIR_SEARCH, 0, 150);
-            init_pair(PAIR_ACCENT, 120, 233);
-            init_pair(PAIR_SELECTED, 233, 120);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        } else {
-            init_pair(PAIR_NORMAL, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_HEADER, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_FOOTER, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_HEADING, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_BORDER, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_SEARCH, COLOR_BLACK, COLOR_GREEN);
-            init_pair(PAIR_ACCENT, COLOR_GREEN, COLOR_BLACK);
-            init_pair(PAIR_SELECTED, COLOR_BLACK, COLOR_GREEN);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        }
-    } else if (theme_index == 4) {
-        /* Theme 4: Nordic Slate */
-        if (COLORS >= 256) {
-            init_pair(PAIR_NORMAL, 253, 235);
-            init_pair(PAIR_HEADER, 117, 235);
-            init_pair(PAIR_FOOTER, 245, 235);
-            init_pair(PAIR_HEADING, 111, 235);
-            init_pair(PAIR_BORDER, 67, 235);
-            init_pair(PAIR_SEARCH, 0, 117);
-            init_pair(PAIR_ACCENT, 117, 235);
-            init_pair(PAIR_SELECTED, 235, 117);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        } else {
-            init_pair(PAIR_NORMAL, COLOR_CYAN, COLOR_BLACK);
-            init_pair(PAIR_HEADER, COLOR_WHITE, COLOR_BLACK);
-            init_pair(PAIR_FOOTER, COLOR_CYAN, COLOR_BLACK);
-            init_pair(PAIR_HEADING, COLOR_WHITE, COLOR_BLACK);
-            init_pair(PAIR_BORDER, COLOR_CYAN, COLOR_BLACK);
-            init_pair(PAIR_SEARCH, COLOR_BLACK, COLOR_CYAN);
-            init_pair(PAIR_ACCENT, COLOR_CYAN, COLOR_BLACK);
-            init_pair(PAIR_SELECTED, COLOR_BLACK, COLOR_CYAN);
-            bkgd(COLOR_PAIR(PAIR_NORMAL));
-        }
     }
 }
 
@@ -490,9 +410,9 @@ void ui_render(UIState *ui) {
                     pair = PAIR_HEADING;
                 }
                 if (word->style & STYLE_BOLD) attrs |= A_BOLD;
-                if (word->style & STYLE_ITALIC) attrs |= A_DIM;
+                if (word->style & STYLE_ITALIC) attrs |= A_ITALIC;
                 if (word->style & STYLE_UNDERLINE) attrs |= A_UNDERLINE;
-                if (word->style & STYLE_CODE) attrs |= A_REVERSE;
+                if (word->style & STYLE_CODE) attrs |= A_DIM;
 
                 if (is_search_match) {
                     attron(COLOR_PAIR(PAIR_SEARCH) | A_BOLD);
